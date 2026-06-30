@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: express_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: express_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: express_redis_cache
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  api:
+    build: .
+    container_name: express_api_server
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/express_db?schema=public
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=docker_development_only_secret_access_token_12345
+      - JWT_REFRESH_SECRET=docker_development_only_secret_refresh_token_67890
+      - JWT_ACCESS_EXPIRATION=15m
+      - JWT_REFRESH_EXPIRATION=7d
+      - SMTP_HOST=smtp.mailtrap.io
+      - SMTP_PORT=2525
+      - SMTP_USER=test-user
+      - SMTP_PASS=test-pass
+      - SMTP_FROM=noreply@express-app.local
+    depends_on:
+      - db
+      - redis
+    command: >
+      sh -c "npx prisma generate &&
+             npx prisma db push &&
+             npm run dev"
+
+volumes:
+  pgdata:
+  redisdata:

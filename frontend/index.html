@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Auth & Socket Playground</title>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+  
+  <header>
+    <div class="logo">
+      <span class="icon">🚀</span>
+      <h1>Playground</h1>
+    </div>
+    <div id="socket-status-header" class="socket-badge disconnected">
+      <span class="dot"></span>
+      <span class="text">WebSockets: Disconnected</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left column: Authentication -->
+    <section class="card auth-section">
+      <h2>🔐 Authentication Hub</h2>
+      
+      <!-- Unauthenticated View -->
+      <div id="unauth-view" class="tab-container">
+        <div class="tabs">
+          <button id="tab-login" class="tab-btn active">Login</button>
+          <button id="tab-register" class="tab-btn">Register</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" required placeholder="user@example.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" required placeholder="user@example.com">
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-secondary">Create Account</button>
+        </form>
+      </div>
+
+      <!-- Authenticated View -->
+      <div id="auth-view" class="hidden">
+        <div class="profile-card">
+          <div class="avatar">👤</div>
+          <div class="profile-info">
+            <h3 id="user-name">Loading...</h3>
+            <p id="user-email"></p>
+            <span id="user-role" class="badge">USER</span>
+          </div>
+        </div>
+
+        <div class="meta-info">
+          <h4>Security State</h4>
+          <p><strong>Auth Type Used:</strong> <span id="active-auth-type" class="accent-text">Session Cookie</span></p>
+          <p><strong>Database ID:</strong> <span id="user-db-id"></span></p>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-fetch-profile" class="btn btn-outline">Fetch Profile (Verify Session)</button>
+          <button id="btn-logout" class="btn btn-danger">Log Out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right column: Websockets and Admin -->
+    <div class="right-column">
+      
+      <!-- Sockets Panel -->
+      <section class="card socket-section">
+        <h2>🔌 WebSocket Console</h2>
+        
+        <div class="socket-controls">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="socket-room">Room Name</label>
+              <input type="text" id="socket-room" placeholder="lobby" value="general">
+            </div>
+            <button id="btn-join-room" class="btn btn-secondary btn-inline">Join Room</button>
+          </div>
+        </div>
+
+        <div class="console-box">
+          <div class="console-header">
+            <span>Log Stream</span>
+            <button id="btn-clear-logs" class="btn-clear">Clear</button>
+          </div>
+          <div id="console-logs" class="console-content">
+            <div class="log-entry system">Playground logs initialized.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Panel -->
+      <section class="card admin-section">
+        <h2>🛠️ Admin Controls</h2>
+        <p class="section-desc">Forcibly log out any user from all sessions (Requires ADMIN role).</p>
+        
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="admin-target-id">Target User Database ID</label>
+            <input type="number" id="admin-target-id" placeholder="e.g. 2">
+          </div>
+          <button id="btn-admin-revoke" class="btn btn-danger btn-inline">Revoke All Sessions</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Antigravity Auth & Socket Testing Harness &copy; 2026</p>
+  </footer>
+
+  <!-- Socket.io library (automatically served by Socket.io engine) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Application JS -->
+  <script src="app.js"></script>
+</body>
+</html>

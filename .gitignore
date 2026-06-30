@@ -1,0 +1,40 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database / Prisma
+/prisma/migrations/
+# (Optional) If you want to keep migrations tracked, do NOT ignore. For standard starter, keep migrations.
+# We comment migration ignore because we WANT to track them in git for a production setup.
+# /prisma/migrations/
+
+# Editor / IDE config
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Uploaded Files
+uploads/*
+!uploads/.gitkeep
+
+# Docker volumes / OS files
+.DS_Store
+Thumbs.db
